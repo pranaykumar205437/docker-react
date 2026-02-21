@@ -1,0 +1,15 @@
+# permisiions needed
+sudo: required
+
+# Pre requ of docker
+services:
+  - docker
+
+# Build
+before_install:
+  - docker build -t docker-react -f Dockerfile.dev .
+
+# Run tests. coverage gived to coverage infor and also auto exits after the tests run. Otherwise it will hang in the container.
+script:
+  - docker run -e CI=true docker-react npm run test
+
